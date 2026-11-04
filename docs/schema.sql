@@ -19,8 +19,8 @@ CREATE TABLE `users` (
   `role_id` BIGINT UNSIGNED NULL,
   `status` TINYINT NOT NULL DEFAULT 1,
   `last_login_at` DATETIME NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   `deleted_at` DATETIME NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -39,8 +39,8 @@ CREATE TABLE `upload_templates` (
   `name` VARCHAR(128) NOT NULL,
   `mapping` JSON NULL,
   `created_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -61,7 +61,7 @@ CREATE TABLE `upload_records` (
   `row_count` INT NOT NULL DEFAULT 0,
   `error_msg` TEXT NULL,
   `uploaded_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -82,7 +82,7 @@ CREATE TABLE `summaries` (
   `net_profit` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `gross_margin` DECIMAL(18,4) NOT NULL DEFAULT 0,
   `net_margin` DECIMAL(18,4) NOT NULL DEFAULT 0,
-  `computed_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `computed_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_69f81fad1c7af97963d73a8270` ON `summaries` (`period`);
@@ -124,7 +124,7 @@ CREATE TABLE `standard_flows` (
   `created_by` BIGINT UNSIGNED NULL,
   `updated_by` BIGINT UNSIGNED NULL,
   `updated_at` DATETIME NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_fce07188305f90ddb103a4689d` ON `standard_flows` (`order_no`);
@@ -147,8 +147,8 @@ CREATE TABLE `standard_categories` (
   `in_profit` TINYINT NOT NULL DEFAULT 1,
   `enabled` TINYINT NOT NULL DEFAULT 1,
   `sort_order` INT NOT NULL DEFAULT 0,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -165,7 +165,7 @@ CREATE TABLE `sku_price_versions` (
   `processing_fee` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `change_reason` VARCHAR(255) NULL,
   `created_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_d8c66f859719a2ce1748e73cf8` ON `sku_price_versions` (`sku_id`, `effective_from`);
@@ -180,7 +180,7 @@ CREATE TABLE `sku_aliases` (
   `platform_product_name` VARCHAR(255) NULL,
   `status` VARCHAR(16) NOT NULL DEFAULT 'mapped',
   `ignoreReason` VARCHAR(255) NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_fa11eaa59ca4baa896acec58be` ON `sku_aliases` (`sku_id`);
@@ -205,8 +205,8 @@ CREATE TABLE `sku_ad_costs` (
   `batch_id` BIGINT UNSIGNED NULL,
   `file_hash` VARCHAR(64) NULL,
   `updated_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_9189c02eb919b14be30e6ed87c` ON `sku_ad_costs` (`sku_id`);
@@ -226,7 +226,7 @@ CREATE TABLE `sku_ad_cost_corrections` (
   `reason` VARCHAR(128) NULL,
   `note` VARCHAR(255) NULL,
   `created_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_e16831753be0fd54d7d01ad85e` ON `sku_ad_cost_corrections` (`month`);
@@ -245,7 +245,7 @@ CREATE TABLE `simulations` (
   `total_gross_margin` DECIMAL(18,4) NOT NULL DEFAULT 0,
   `alertLevel` VARCHAR(16) NOT NULL DEFAULT 'normal',
   `created_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -267,8 +267,8 @@ CREATE TABLE `simulation_rules` (
   `packing_fee` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `extra` JSON NULL,
   `created_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -307,7 +307,7 @@ CREATE TABLE `short_cycle_uploads` (
   `updated_count` INT NOT NULL DEFAULT 0,
   `unchanged_count` INT NOT NULL DEFAULT 0,
   `uploaded_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -329,8 +329,8 @@ CREATE TABLE `short_cycle_orders` (
   `unique_key` VARCHAR(64) NOT NULL,
   `batch_id` BIGINT UNSIGNED NULL,
   `voided` TINYINT NOT NULL DEFAULT 0,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_e7ee065aca65d79bfe7aac354f` ON `short_cycle_orders` (`period_start`, `period_end`, `platform_id`);
@@ -344,7 +344,7 @@ CREATE TABLE `short_cycle_no_ad` (
   `product_id` BIGINT UNSIGNED NULL,
   `confirmed_by` BIGINT UNSIGNED NULL,
   `note` VARCHAR(255) NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_ca4697a0c3e0313b44a56a6ec6` ON `short_cycle_no_ad` (`period_start`, `period_end`, `platform_id`, `product_id`);
@@ -362,8 +362,8 @@ CREATE TABLE `short_cycle_logistics` (
   `batch_id` BIGINT UNSIGNED NULL,
   `voided` TINYINT NOT NULL DEFAULT 0,
   `updated_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_1aa5e46f972f18d724794a7577` ON `short_cycle_logistics` (`period_start`, `period_end`, `platform_id`);
@@ -384,8 +384,8 @@ CREATE TABLE `short_cycle_ad_costs` (
   `batch_id` BIGINT UNSIGNED NULL,
   `voided` TINYINT NOT NULL DEFAULT 0,
   `updated_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_a8939089a5f1521d3bab4beaa5` ON `short_cycle_ad_costs` (`period_start`, `period_end`, `platform_id`);
@@ -403,7 +403,7 @@ CREATE TABLE `short_cycle_ad_corrections` (
   `reason` VARCHAR(128) NULL,
   `note` VARCHAR(255) NULL,
   `created_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_7359868ad164c89124113bd95f` ON `short_cycle_ad_corrections` (`period_start`, `period_end`);
@@ -427,8 +427,8 @@ CREATE TABLE `sales_reconciliations` (
   `adjust_log` TEXT NULL,
   `adjusted_by` BIGINT UNSIGNED NULL,
   `adjusted_at` DATETIME NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_c2282d3b619bddc1097b312719` ON `sales_reconciliations` (`month`);
@@ -446,7 +446,7 @@ CREATE TABLE `sales_data` (
   `net_revenue` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `orders` INT NOT NULL DEFAULT 0,
   `avg_order_value` DECIMAL(18,2) NOT NULL DEFAULT 0,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_d1e975ddb9c90a63aada5ed6b8` ON `sales_data` (`platform_id`, `month`);
@@ -463,8 +463,8 @@ CREATE TABLE `salary_data` (
   `other` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `total` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `source` VARCHAR(64) NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -479,7 +479,7 @@ CREATE TABLE `salary_change_logs` (
   `before_detail` TEXT NULL,
   `after_detail` TEXT NULL,
   `operator_id` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_be6c8cff27ec9ecc4a293f2784` ON `salary_change_logs` (`salary_id`);
@@ -502,8 +502,8 @@ CREATE TABLE `roles` (
   `name` VARCHAR(64) NOT NULL,
   `description` VARCHAR(255) NULL,
   `is_builtin` TINYINT NOT NULL DEFAULT 0,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -529,7 +529,7 @@ CREATE TABLE `reconciliation_verifications` (
   `rule_version` INT NULL,
   `source_batch` VARCHAR(255) NULL,
   `executed_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_98e259e46a2bd7bfa3122de1df` ON `reconciliation_verifications` (`platform_id`, `month`);
@@ -547,7 +547,7 @@ CREATE TABLE `reconciliation_diff_confirmations` (
   `confirmed_at` DATETIME NULL,
   `rule_version` INT NULL,
   `source_batch` VARCHAR(128) NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_d49e1d485c2fbf3e4d8988131a` ON `reconciliation_diff_confirmations` (`month`, `platform_id`);
@@ -568,7 +568,7 @@ CREATE TABLE `profit_config` (
   `net_severe` DECIMAL(6,4) NULL,
   `confirmed` TINYINT NOT NULL DEFAULT 0,
   `source` VARCHAR(32) NULL,
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -585,8 +585,8 @@ CREATE TABLE `products` (
   `gross_margin_line` DECIMAL(6,4) NULL,
   `net_margin_line` DECIMAL(6,4) NULL,
   `status` TINYINT NOT NULL DEFAULT 1,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -600,8 +600,8 @@ CREATE TABLE `product_standards` (
   `logistics_fee` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `ad_rate` DECIMAL(8,4) NOT NULL DEFAULT 0,
   `ad_cost` DECIMAL(18,2) NOT NULL DEFAULT 0,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -617,8 +617,8 @@ CREATE TABLE `product_skus` (
   `processing_fee` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `price` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `status` TINYINT NOT NULL DEFAULT 1,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_16be3a181f2e1cb3e506f3b3bc` ON `product_skus` (`sku`);
@@ -633,7 +633,7 @@ CREATE TABLE `product_monthly_order_batches` (
   `batch_note` VARCHAR(255) NULL,
   `row_count` INT NOT NULL DEFAULT 0,
   `uploaded_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -663,8 +663,8 @@ CREATE TABLE `product_monthly_orders` (
   `unique_key` VARCHAR(32) NULL,
   `voided` TINYINT NOT NULL DEFAULT 0,
   `updated_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_56c8198b5fbc10988a3e2cfde6` ON `product_monthly_orders` (`batch_id`);
@@ -681,7 +681,7 @@ CREATE TABLE `product_monthly_ad_batches` (
   `batch_note` VARCHAR(255) NULL,
   `no_ad` TINYINT NOT NULL DEFAULT 0,
   `uploaded_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -700,7 +700,7 @@ CREATE TABLE `product_monthly_ad_costs` (
   `status` VARCHAR(16) NOT NULL DEFAULT 'confirmed',
   `voided` TINYINT NOT NULL DEFAULT 0,
   `note` VARCHAR(255) NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_139c80e4257a7c760a411eef71` ON `product_monthly_ad_costs` (`batch_id`);
@@ -717,7 +717,7 @@ CREATE TABLE `product_monthly_mappings` (
   `confirmed_by` BIGINT UNSIGNED NULL,
   `confirmed_at` DATETIME NULL,
   `rule_version` INT NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_11c2ec9b95ec6f4bf949a8e52a` ON `product_monthly_mappings` (`platform_id`, `raw_sku`);
@@ -736,7 +736,7 @@ CREATE TABLE `product_monthly_adjustments` (
   `source_batch` VARCHAR(128) NULL,
   `source_row_no` INT NULL,
   `rule_version` INT NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_545d2cc3f0c668d6cea5adac62` ON `product_monthly_adjustments` (`month`);
@@ -758,7 +758,7 @@ CREATE TABLE `product_monthly_results` (
   `ad_rate` DECIMAL(18,4) NOT NULL DEFAULT 0,
   `ad_effect_note` VARCHAR(255) NULL,
   `snapshot` TEXT NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_624eda310ddb8bfaca01cd660a` ON `product_monthly_results` (`month`, `platform_id`, `product_id`);
@@ -772,7 +772,7 @@ CREATE TABLE `product_cost_history` (
   `effective_from` VARCHAR(10) NULL,
   `effective_to` VARCHAR(10) NULL,
   `enabled` TINYINT NOT NULL DEFAULT 1,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_1c4960562cb07bbd95f060fed3` ON `product_cost_history` (`product_id`, `effective_from`);
@@ -786,8 +786,8 @@ CREATE TABLE `platforms` (
   `sort_order` INT NOT NULL DEFAULT 0,
   `icon` VARCHAR(255) NULL,
   `config` JSON NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -805,8 +805,8 @@ CREATE TABLE `platform_fee_templates` (
   `effective_to` VARCHAR(10) NULL,
   `note` VARCHAR(255) NULL,
   `extra` TEXT NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_4ce92c861e644bd791b7d32c7a` ON `platform_fee_templates` (`platform_id`);
@@ -820,7 +820,7 @@ CREATE TABLE `permissions` (
   `type` VARCHAR(16) NOT NULL DEFAULT 'api',
   `route` VARCHAR(128) NULL,
   `sort_order` INT NOT NULL DEFAULT 0,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -833,7 +833,7 @@ CREATE TABLE `operation_logs` (
   `detail` TEXT NULL,
   `ip` VARCHAR(64) NULL,
   `user_agent` VARCHAR(255) NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_4b5947763b1f5e3e33942ab5b7` ON `operation_logs` (`created_at`);
@@ -846,7 +846,7 @@ CREATE TABLE `no_ad_confirmations` (
   `month` VARCHAR(7) NOT NULL,
   `confirmed_by` BIGINT UNSIGNED NULL,
   `note` VARCHAR(255) NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_a92cdfc57798b7d9eec293fb7d` ON `no_ad_confirmations` (`month`);
@@ -860,8 +860,8 @@ CREATE TABLE `month_status` (
   `snapshot` TEXT NULL,
   `closed_by` BIGINT UNSIGNED NULL,
   `closed_at` DATETIME NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -871,7 +871,7 @@ CREATE TABLE `logistics_intercept_allocations` (
   `bill_id` BIGINT UNSIGNED NOT NULL,
   `platform_id` BIGINT UNSIGNED NOT NULL,
   `amount` DECIMAL(18,2) NOT NULL DEFAULT 0,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_aea85d14f82f46a64e2a423744` ON `logistics_intercept_allocations` (`bill_id`, `platform_id`);
@@ -892,7 +892,7 @@ CREATE TABLE `logistics_bills` (
   `allocated_amount` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `diff` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `status` VARCHAR(16) NOT NULL DEFAULT 'pending',
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_f4a695656b14d13c6f5ef5b575` ON `logistics_bills` (`month`);
@@ -907,7 +907,7 @@ CREATE TABLE `login_logs` (
   `user_agent` VARCHAR(255) NULL,
   `status` VARCHAR(16) NOT NULL DEFAULT 'success',
   `message` VARCHAR(255) NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_078394cac46d63df7607eb2f8a` ON `login_logs` (`created_at`);
@@ -942,7 +942,7 @@ CREATE TABLE `jst_order_lines` (
   `refund_status` VARCHAR(32) NULL,
   `anomaly` TINYINT NOT NULL DEFAULT 0,
   `unique_key` VARCHAR(32) NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_581000714e93645de10e480bbe` ON `jst_order_lines` (`sku`);
@@ -959,7 +959,7 @@ CREATE TABLE `finance_categories` (
   `type` VARCHAR(16) NOT NULL DEFAULT 'expense',
   `rollup` VARCHAR(32) NULL,
   `sort_order` INT NOT NULL DEFAULT 0,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -970,7 +970,7 @@ CREATE TABLE `expense_rules` (
   `platform_id` BIGINT UNSIGNED NULL,
   `keyword` VARCHAR(64) NOT NULL,
   `created_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -987,7 +987,7 @@ CREATE TABLE `expense_data` (
   `logistics_cost` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `other_cost` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `withdrawal` DECIMAL(18,2) NOT NULL DEFAULT 0,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_3186a1a258ba9f06614c18daa2` ON `expense_data` (`platform_id`, `month`);
@@ -1013,7 +1013,7 @@ CREATE TABLE `erp_orders` (
   `match_status` VARCHAR(16) NOT NULL DEFAULT 'pending',
   `pending` TINYINT NOT NULL DEFAULT 0,
   `source_row_no` INT NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_eb6b2055e29cb6f91e3fad6536` ON `erp_orders` (`platform_order_no`);
@@ -1026,8 +1026,8 @@ CREATE TABLE `employees` (
   `employee_no` VARCHAR(32) NULL,
   `scope_type` VARCHAR(16) NULL,
   `status` TINYINT NOT NULL DEFAULT 1,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1048,7 +1048,7 @@ CREATE TABLE `douyin_insurance_lines` (
   `description` VARCHAR(64) NULL,
   `occur_time` VARCHAR(32) NULL,
   `amount` DECIMAL(18,2) NOT NULL DEFAULT 0,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_eb0ac6d9e01a4403e527335a17` ON `douyin_insurance_lines` (`flow_no`);
@@ -1062,7 +1062,7 @@ CREATE TABLE `data_status` (
   `has_ad` TINYINT NOT NULL DEFAULT 0,
   `has_logistics` TINYINT NOT NULL DEFAULT 0,
   `has_other` TINYINT NOT NULL DEFAULT 0,
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1083,8 +1083,8 @@ CREATE TABLE `category_mapping_rules` (
   `enabled` TINYINT NOT NULL DEFAULT 1,
   `created_by` BIGINT UNSIGNED NULL,
   `updated_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_9dde95d381e7c4ca347e53fcf1` ON `category_mapping_rules` (`platform_id`, `file_type`, `priority`);
@@ -1098,8 +1098,8 @@ CREATE TABLE `base_costs` (
   `amount` DECIMAL(18,2) NOT NULL DEFAULT 0,
   `note` VARCHAR(255) NULL,
   `created_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_49001116dec35c869fff620650` ON `base_costs` (`platform_id`, `month`);
@@ -1114,7 +1114,7 @@ CREATE TABLE `alert_records` (
   `value` DECIMAL(18,4) NOT NULL DEFAULT 0,
   `threshold` DECIMAL(18,4) NOT NULL DEFAULT 0,
   `level` VARCHAR(16) NOT NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_342f5cd524e111ed8ca2764888` ON `alert_records` (`platform_id`, `month`);
@@ -1131,8 +1131,8 @@ CREATE TABLE `ad_spend_confirmations` (
   `note` VARCHAR(255) NULL,
   `revoked_at` DATETIME NULL,
   `revoked_by` BIGINT UNSIGNED NULL,
-  `created_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
-  `updated_at` DATETIME NOT NULL DEFAULT 'CURRENT_TIMESTAMP(6)',
+  `created_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+  `updated_at` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 CREATE INDEX `IDX_3472d6f8ec819884bb4f86e029` ON `ad_spend_confirmations` (`month`, `platform_id`, `product_id`);

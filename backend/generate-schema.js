@@ -1,5 +1,5 @@
 // 从 TypeORM 实体自动生成 docs/schema.sql（MySQL 8.0 DDL）。
-// 用法：先 cd backend && npm run build，再 node ../scripts/generate-schema.js
+// 用法：cd backend && npm install && npm run build && node generate-schema.js
 // 生产环境 MySQL 不自动同步表结构，靠本脚本产出的 schema.sql 初始化建表。
 require('reflect-metadata');
 const { DataSource } = require('typeorm');
@@ -22,7 +22,7 @@ function mysqlType(c){
   if ((t === 'BIGINT' || t === 'INT' || t === 'TINYINT' || t === 'SMALLINT') && (c.unsigned || (c.type === Number))) unsigned = ' UNSIGNED';
   return t + unsigned;
 }
-function defaultVal(c){ let d=c.default; if(d===undefined||d===null) return ''; if(typeof d==='function'){ try{d=d();}catch(e){return '';} } if(d==='CURRENT_TIMESTAMP') return ' DEFAULT CURRENT_TIMESTAMP'; if(typeof d==='number') return ` DEFAULT ${d}`; if(typeof d==='boolean') return ` DEFAULT ${d?1:0}`; return ` DEFAULT '${String(d).replace(/'/g,"''")}'`; }
+function defaultVal(c){ let d=c.default; if(d===undefined||d===null) return ''; if(typeof d==='function'){ try{d=d();}catch(e){return '';} } if(typeof d==='string' && /^CURRENT_TIMESTAMP(\(\d+\))?$/i.test(d)) return ` DEFAULT ${d}`; if(typeof d==='number') return ` DEFAULT ${d}`; if(typeof d==='boolean') return ` DEFAULT ${d?1:0}`; return ` DEFAULT '${String(d).replace(/'/g,"''")}'`; }
 
 async function main(){
   const files = glob.sync('dist/database/entities/*.entity.js', { cwd: __dirname });
