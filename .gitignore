@@ -32,3 +32,6 @@ Thumbs.db
 # IDE
 .idea/
 .vscode/
+
+# 打包产物
+*.zip
