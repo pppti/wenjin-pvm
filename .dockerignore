@@ -1,0 +1,33 @@
+# 依赖与构建产物（镜像内重新安装/构建）
+node_modules
+backend/dist
+backend/node_modules
+frontend/node_modules
+frontend/dist
+
+# 业务数据与密钥（严禁进入镜像）
+**/*.sqlite
+**/*.sqlite3
+**/*.db
+backend/wenjin.sqlite*
+backend/uploads
+backend/*.log
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 版本控制与文档
+.git
+.gitignore
+.github
+docs
+*.md
+!README.md
+
+# 测试与临时文件
+**/test-*.mjs
+coverage
+.nyc_output
+tmp

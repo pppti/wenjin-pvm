@@ -1,0 +1,29 @@
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: -apple-system, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  background: #f5f6f8;
+}
+.page-container {
+  padding: 16px;
+}
+.stat-card {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.text-red {
+  color: #cf1322;
+}
+.text-orange {
+  color: #d46b08;
+}
+.text-green {
+  color: #389e0d;
+}

@@ -1,0 +1,47 @@
+# 本地 Docker 基线：零外部依赖，后端用 sql.js（单文件 SQLite）+ 本地文件存储。
+# 数据库与上传文件用命名卷持久化，重建镜像不丢业务数据。
+# 用法：docker compose -f docker-compose.local.yml up --build
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    image: pvm-backend:v1.0.0
+    restart: unless-stopped
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DB_TYPE: sqlite
+      DB_SQLITE_PATH: /app/data/wenjin.sqlite
+      STORAGE_DRIVER: local
+      JWT_SECRET: ${JWT_SECRET:-local_docker_dev_secret}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin123}
+    volumes:
+      - pvm_data:/app/data          # sql.js 数据库文件
+      - pvm_uploads:/app/uploads    # 用户上传的账单文件
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/auth/me').then(r=>process.exit(r.status===401||r.status===200?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    ports:
+      - "127.0.0.1:3000:3000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    image: pvm-frontend:v1.0.0
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  pvm_data:
+  pvm_uploads:
